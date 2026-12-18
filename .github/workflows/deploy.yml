@@ -20,9 +20,9 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]]
-          [[ "$(git rev-parse HEAD^)" = '136c041596ae37915efa79f48db675e2b09bb7b5' ]]
+          [[ "$(git rev-parse HEAD^)" = 'c4332673e34464ba0696f9d8a22cf30d6821fcc0' ]]
           source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-          test "$source" = '5b0797e4fcfc24233a1fba845cc00e429171432e062b99ab6c136bfcfc82be4c'
+          test "$source" = '0a59c441e2cf2974dab299857287fef5d58131e1c23d08b25c6ab01d695f7438'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 24.24.0
@@ -35,7 +35,7 @@ jobs:
           npx tsc --noEmit
           npx vite build
           npx playwright install chromium
-          npx playwright test e2e/render-states.spec.ts --grep 'verdict banner|meter bands|chart paints|screen-reader|count cards|shareable URL|rotation calculator' --workers=2
+          npx playwright test -c playwright.release.config.ts e2e/render-states.spec.ts --grep 'verdict banner|meter bands|chart paints|screen-reader|count cards|shareable URL|rotation calculator' --workers=2
       - name: Match the authorized build
         run: |
           set -euo pipefail
