@@ -11,11 +11,11 @@ faster** — a saving of ½·log₂(M) bits in the modeled ISD/DOOM attack. When
 derive **D** session keys, an attacker assembles many syndromes at once: **≈ n·D**
 for BIKE (its quasi-cyclic ring donates `n` per session), and **≈ D** for HQC and
 Classic McEliece. The modeled ISD/DOOM work factor therefore *drains* with D. For NIST
-Level‑1 parameters it falls below the 143‑bit reference floor at roughly **D = 2¹¹
+Level‑1 parameters it falls below the paper’s 143-bit classical reference at roughly **D = 2¹¹
 (BIKE‑1)**, **2²¹ (mceliece3488‑64)**, and **2³⁴ (HQC‑1)** in the source paper's full-ISD tables — so **public keys should
 be rotated on a schedule tied to session volume for this attack model.** This lab **computes** an ISD/DOOM
 work estimate from published NIST Level‑1 parameters and the paper's √D degradation
-law — **no attack is run against those parameters**, and none could be. Alongside
+law. **No attack is run against those parameters here.** [NIST’s Category 1 criterion (§4.A.5)](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-%28evaluation-criteria%29) compares attack resources with AES-128 key search across relevant cost metrics. Alongside
 that it **runs a real DOOM search at deliberately toy scale**: a random binary code
 with a 20‑bit syndrome space, genuine planted weight‑6 errors, and an honest
 two‑list match against M targets at once, counting every syndrome computation it
@@ -39,7 +39,7 @@ backend.
 
 - Use it to understand **multi-instance ISD/DOOM degradation** — how reusing one code-based KEM public key across many sessions lowers that attack model's work factor.
 - Use it to plan **rotation against multi-instance ISD/DOOM** — the calculator turns a session rate into a cadence for this attack model, not a full security guarantee.
-- Use it to see **why BIKE drains faster** than HQC or Classic McEliece (the `n·D` vs `D` syndrome-count mechanism), and why ML-KEM/Kyber is not hit the same way.
+- Use it to see **why BIKE crosses that reference first**. It starts with less headroom. All three idealized curves lose half a modeled bit per doubling of D, and why ML-KEM/Kyber is not hit the same way.
 - Use it to **measure the √M discount yourself** — the toy-DOOM lab runs a real two-list syndrome search against M targets and fits the slope to its own counters, and starving its budget makes it refuse to claim a slope at all.
 - Do NOT read the on-screen per-scheme numbers as overall bit-security or a break of production code-based KEMs. No attack is run against production parameters; the toy DOOM search carries no security. A structural key attack is outside this model even when `D = 1`.
 
@@ -86,7 +86,7 @@ npm run dev
 
 - [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece with Goppa codes, one of the KEMs whose multi-instance margin is modeled here.
 - [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — HQC, the Reed-Muller/Reed-Solomon code-based KEM selected by NIST.
-- [crypto-lab-bike-vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) — BIKE, the QC-MDPC KEM whose quasi-cyclic structure makes its drain fastest.
+- [crypto-lab-bike-vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) — BIKE, the QC-MDPC KEM that starts closest to the reference line in this model.
 - [crypto-lab-hqc-timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/) — an HQC BCH-decoder timing oracle and the case for constant-time decoding.
 - [crypto-lab-hqc-timing-break](https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/) — a cache-timing soft-ISD attack on HQC, another angle on code-based KEM security.
 

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 /**
@@ -79,7 +80,15 @@ test('the chart paints one curve, one crossover mark and one live dot per scheme
   await expect(page.locator('#chart circle.now-dot')).toHaveCount(3);
   await expect(page.locator('#chart line.now-line')).toHaveCount(1);
   await expect(page.locator('#chart line.floor-line')).toHaveCount(1);
-  await expect(page.locator('#chart text.floor-label')).toHaveText('Level-1 floor: 143 bits');
+  await expect(page.locator('#chart-cap')).toContainText('Each idealized curve loses half a modeled bit per doubling of D.');
+  await expect(page.getByRole('link', { name: 'NIST’s Category 1 criterion (§4.A.5)' })).toBeVisible();
+  await page.locator('#d-slider').press('ArrowRight');
+  await expect(page.locator('#d-exp')).toHaveText('21');
+  await expect(page.locator('#chart-desc')).toContainText('Paper’s classical reference is 143 bits');
+  const scan = await new AxeBuilder({ page }).include('#visualizer')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+  await expect(page.locator('#chart text.floor-label')).toHaveText('Paper reference: 143 bits');
 
   // The paper-crossover diamonds are a real toggle, not decoration.
   await expect(page.locator('#chart polygon.paper-mark')).toHaveCount(3);
@@ -94,7 +103,7 @@ test('the screen-reader chart description tracks the rendered numbers', async ({
   // effective(D=1) is the published single-instance T1 for each scheme.
   await expect(page.locator('#chart-desc')).toContainText('HQC 160.0 bits, above floor');
   await expect(page.locator('#chart-desc')).toContainText('BIKE 148.2 bits, above floor');
-  await expect(page.locator('#chart-desc')).toContainText('Floor is 143 bits');
+  await expect(page.locator('#chart-desc')).toContainText('Paper’s classical reference is 143 bits');
 
   await setD(page, 12);
   // 148.17 − ½·12 = 142.17

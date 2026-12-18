@@ -31,7 +31,7 @@ export interface SchemeParams {
   paramSet: string; // the concrete parameter set name from the paper
   level: 1; // NIST Level 1 only in v1
 
-  /** NIST Level-1 classical security floor, in bits. */
+  /** Classical work reference used by the source paper, in bits. */
   targetSecurityBits: number; // source: 2026/517 Abstract & §3 ("143 bits")
 
   /**
@@ -386,7 +386,7 @@ export function marginToFloor(scheme: SchemeParams, D: number): number {
   return effectiveSecurityBits(scheme, D) - scheme.targetSecurityBits;
 }
 
-/** True once D session keys push the ISD/DOOM estimate below the Level-1 floor. */
+/** True once D session keys push the ISD/DOOM estimate below the paper’s reference. */
 export function isBelowFloor(scheme: SchemeParams, D: number): boolean {
   return effectiveSecurityBits(scheme, D) < scheme.targetSecurityBits;
 }
@@ -407,7 +407,7 @@ export interface CrossoverResult {
 }
 
 /**
- * Crossover D at which a scheme drops below its Level-1 floor.
+ * Crossover D at which a scheme drops below the paper’s reference.
  *
  *   computed:  derived from effectiveSecurityBits (the idealized ½-slope law),
  *              as the smallest integer log2(D) with effective(D) < floor.

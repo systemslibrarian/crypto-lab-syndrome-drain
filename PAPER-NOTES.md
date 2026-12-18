@@ -16,7 +16,8 @@ back to a line/table here. **v1 of this lab models NIST security Level 1 only.**
 
 ## 1. The security floor (NIST Level 1)
 
-- **Level-1 classical floor = 143 bits.**
+- **Classical reference for the Category 1 comparisons = 143 bits.**
+  The paper chooses this benchmark for its cost metric. [NIST’s Category 1 criterion (§4.A.5)](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/evaluation-criteria/security-%28evaluation-criteria%29) compares attack resources with AES-128 key search across relevant cost metrics.
   Source: Abstract ("drop below the desired 143 bits …") and Section 3 results
   ("falls below the NIST security levels of **143**, 207 and 272 bits,
   respectively"). (L3 = 207, L5 = 272 — out of scope for v1.)

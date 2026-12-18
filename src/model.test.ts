@@ -47,7 +47,7 @@ describe('single-instance anchor', () => {
     }
   });
 
-  it('all three schemes share the 143-bit Level-1 floor', () => {
+  it('all three schemes use the paper’s 143-bit reference', () => {
     for (const s of SCHEMES) expect(s.targetSecurityBits).toBe(143);
   });
 });

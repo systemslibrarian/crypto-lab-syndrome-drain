@@ -161,7 +161,7 @@ function renderChart(currentLog2D: number): void {
     'text-anchor': 'middle',
     transform: `rotate(-90 14 ${m.top + ih / 2})`,
   });
-  yTitle.textContent = 'Effective security (bits)';
+  yTitle.textContent = 'Modeled work (bits)';
   svg.appendChild(yTitle);
 
   // --- floor line (143) ---
@@ -169,7 +169,7 @@ function renderChart(currentLog2D: number): void {
     svgEl('line', { class: 'floor-line', x1: m.left, y1: yOf(FLOOR), x2: W - m.right, y2: yOf(FLOOR) }),
   );
   const floorLbl = svgEl('text', { class: 'floor-label', x: W - m.right, y: yOf(FLOOR) - 6, 'text-anchor': 'end' });
-  floorLbl.textContent = `Level-1 floor: ${FLOOR} bits`;
+  floorLbl.textContent = `Paper reference: ${FLOOR} bits`;
   svg.appendChild(floorLbl);
 
   // --- one polyline per scheme + its crossover markers ---
@@ -298,7 +298,7 @@ function overallRisk(worstMargin: number, belowCount: number): {
         belowCount === 3
           ? 'ISD/DOOM: all three below the reference floor'
           : `ISD/DOOM: ${belowCount} of 3 below the reference floor`,
-      sub: 'ISD/DOOM estimate is below the 143-bit floor. Rotate for this attack model; other attacks require separate analysis.',
+      sub: 'One or more ISD/DOOM estimates are below the paper’s 143-bit reference. Other attacks require separate analysis.',
     };
   }
   if (worstMargin < 8) {
@@ -374,7 +374,7 @@ function describeForSR(D: number, log2d: number): void {
     return `${s.label} ${fmt(bits, 1)} bits, ${isBelowFloor(s, D) ? 'below' : 'above'} floor`;
   });
   $('#chart-desc').textContent =
-    `At D = 2 to the power ${log2d} session keys: ${parts.join('; ')}. Floor is ${FLOOR} bits.`;
+    `At D = 2 to the power ${log2d} session keys: ${parts.join('; ')}. Paper’s classical reference is ${FLOOR} bits.`;
 }
 
 /* ============================== mechanism: syndrome-count cards (live) */
