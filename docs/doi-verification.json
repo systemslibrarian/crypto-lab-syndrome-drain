@@ -1,0 +1,151 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row where the paper is in the catalog (a catalog row that holds an ePrint version gives the ePrint year). Where OpenAlex holds an abstract (abstractChecked: true) the note was checked against it; for the papers without one, the notes stay within the title and what the source paper (IACR ePrint 2026/517, committed as 2026-517.pdf) or the record's note says about them.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-032-36264-3_24",
+      "title": "Multi-Instance Security Degradation of Code-Based KEMs",
+      "authors": [
+        "Alexander May",
+        "Gabriel Sá Diogo"
+      ],
+      "year": 2026,
+      "venue": "Security and Cryptography for Networks (SCN 2026), Lecture Notes in Computer Science",
+      "pages": "474-493",
+      "catalogId": "CL5729",
+      "citation": "Alexander May and Gabriel Sá Diogo. Multi-Instance Security Degradation of Code-Based KEMs. Security and Cryptography for Networks (SCN), 2026. Preprint: IACR ePrint 2026/517.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-36264-3_24",
+      "abstractChecked": false,
+      "note": "Published version of IACR ePrint 2026/517, the preprint committed in this repository as 2026-517.pdf."
+    },
+    {
+      "doi": "10.1007/978-3-642-25405-5_4",
+      "title": "Decoding One Out of Many",
+      "authors": [
+        "Nicolas Sendrier"
+      ],
+      "year": 2011,
+      "venue": "Post-Quantum Cryptography (PQCrypto 2011), Lecture Notes in Computer Science",
+      "pages": "51-67",
+      "catalogId": "CL9902",
+      "citation": "Nicolas Sendrier. Decoding One Out of Many. Post-Quantum Cryptography (PQCrypto), 2011.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-25405-5_4",
+      "abstractChecked": false
+    },
+    {
+      "doi": "10.1007/978-3-031-07082-2_16",
+      "title": "McEliece Needs a Break – Solving McEliece-1284 and Quasi-Cyclic-2918 with Modern ISD",
+      "authors": [
+        "Andre Esser",
+        "Alexander May",
+        "Floyd Zweydinger"
+      ],
+      "year": 2022,
+      "venue": "Advances in Cryptology – EUROCRYPT 2022, Lecture Notes in Computer Science",
+      "pages": "433-457",
+      "catalogId": "EP2021-1634",
+      "citation": "Andre Esser, Alexander May and Floyd Zweydinger. McEliece Needs a Break: Solving McEliece-1284 and Quasi-Cyclic-2918 with Modern ISD. Advances in Cryptology (EUROCRYPT), 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-07082-2_16",
+      "abstractChecked": false,
+      "note": "Catalog row is the 2021 ePrint version (catalog year 2021); OpenAlex gives the EUROCRYPT 2022 publication year."
+    },
+    {
+      "doi": "10.1109/tit.1962.1057777",
+      "title": "The use of information sets in decoding cyclic codes",
+      "authors": [
+        "Eugene Prange"
+      ],
+      "year": 1962,
+      "venue": "IRE Transactions on Information Theory",
+      "pages": "5-9",
+      "citation": "Eugene Prange. The Use of Information Sets in Decoding Cyclic Codes. IRE Transactions on Information Theory, 8(5), 1962.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tit.1962.1057777",
+      "abstractChecked": true,
+      "note": "Not in the Master Catalog; checked against OpenAlex alone (title, year, author and abstract). OpenAlex names the journal by its later title, IEEE Transactions on Information Theory; in 1962 it was the IRE Transactions."
+    },
+    {
+      "doi": "10.1007/978-3-642-25385-0_6",
+      "title": "Decoding Random Linear Codes in $\\tilde{\\mathcal{O}}(2^{0.054n})$",
+      "authors": [
+        "Alexander May",
+        "Alexander Meurer",
+        "Enrico Thomae"
+      ],
+      "year": 2011,
+      "venue": "Advances in Cryptology – ASIACRYPT 2011, Lecture Notes in Computer Science",
+      "pages": "107-124",
+      "catalogId": "CL23661",
+      "citation": "Alexander May, Alexander Meurer and Enrico Thomae. Decoding Random Linear Codes in Õ(2^0.054n). Advances in Cryptology (ASIACRYPT), 2011.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-25385-0_6",
+      "abstractChecked": false
+    },
+    {
+      "doi": "10.1007/978-3-030-97121-2_5",
+      "title": "Syndrome Decoding Estimator",
+      "authors": [
+        "Andre Esser",
+        "Emanuele Bellini"
+      ],
+      "year": 2022,
+      "venue": "Public-Key Cryptography – PKC 2022, Lecture Notes in Computer Science",
+      "pages": "112-141",
+      "catalogId": "EP2021-1243",
+      "citation": "Andre Esser and Emanuele Bellini. Syndrome Decoding Estimator. Public-Key Cryptography (PKC), 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-97121-2_5",
+      "abstractChecked": false,
+      "note": "Catalog row is the 2021 ePrint version (catalog year 2021); OpenAlex gives the PKC 2022 publication year. OpenAlex has no abstract; the note follows the description of this estimator in the OpenAlex abstract of doi:10.62056/an-4txl7s (Wang, Zhuang and Cui, IACR Communications in Cryptology, 2026)."
+    },
+    {
+      "doi": "10.62056/a63zl83y6",
+      "title": "On The Multi-target Security of Post-Quantum Key Encapsulation Mechanisms",
+      "authors": [
+        "Lewis Glabush",
+        "Kathrin Hövelmanns",
+        "Douglas Stebila"
+      ],
+      "year": 2026,
+      "venue": "IACR Communications in Cryptology",
+      "catalogId": "CL198",
+      "citation": "Lewis Glabush, Kathrin Hövelmanns and Douglas Stebila. On the Multi-target Security of Post-Quantum Key Encapsulation Mechanisms. IACR Communications in Cryptology, 3(1), 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.62056/a63zl83y6",
+      "abstractChecked": true
+    },
+    {
+      "doi": "10.6028/nist.ir.8545",
+      "title": "Status report on the fourth round of the NIST post-quantum cryptography standardization process",
+      "authors": [
+        "Gorjan Alagic",
+        "Maxime Bros",
+        "Pierre Ciadoux",
+        "David Cooper",
+        "Quynh H. Dang",
+        "Thinh Dang",
+        "John M. Kelsey",
+        "Jacob Lichtinger",
+        "Yi-Kai Liu",
+        "Carl A. Miller",
+        "Dustin Moody",
+        "René Peralta",
+        "Ray A. Perlner",
+        "Angela Robinson",
+        "Hamilton Silberg",
+        "Daniel Smith-Tone",
+        "Noah D Waller"
+      ],
+      "year": 2025,
+      "venue": "National Institute of Standards and Technology",
+      "catalogId": "CL11465",
+      "citation": "Gorjan Alagic et al. Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process. NIST IR 8545, 2025.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/nist.ir.8545",
+      "abstractChecked": true
+    }
+  ]
+}

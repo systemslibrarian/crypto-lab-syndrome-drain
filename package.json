@@ -6,11 +6,13 @@
   "description": "Educational visualizer for the ISD/DOOM multi-instance attack model on code-based KEMs (BIKE, HQC, Classic McEliece) — IACR ePrint 2026/517. Computes model-specific work factors and runs a toy DOOM search.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && npm run test:maintenance && vite build",
+    "build": "npm run reading:check && tsc --noEmit && npm run test:maintenance && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:a11y": "playwright test",
-    "test:maintenance": "node --test tests/maintenance-controls.node.mjs"
+    "test:maintenance": "node --test tests/maintenance-controls.node.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

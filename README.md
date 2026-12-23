@@ -82,13 +82,34 @@ npm install
 npm run dev
 ```
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Source paper: multi-instance degradation of code-based KEMs.** Alexander May and Gabriel Sá Diogo. Multi-Instance Security Degradation of Code-Based KEMs. Security and Cryptography for Networks (SCN), 2026. Preprint: IACR ePrint 2026/517. [doi:10.1007/978-3-032-36264-3_24](https://doi.org/10.1007/978-3-032-36264-3_24). The result this lab draws: reusing one public key for M session keys hands an attacker a decoding-one-out-of-many instance with nM syndromes for BIKE and M for HQC and Classic McEliece, so the Level 1 schemes fall below 143 bits from about M = 2¹¹ (BIKE-1), 2²¹ (mceliece3488-64) and 2³⁴ (HQC-1), the paper crossovers on the chart.
+- **Decoding One Out of Many (DOOM).** Nicolas Sendrier. Decoding One Out of Many. Post-Quantum Cryptography (PQCrypto), 2011. [doi:10.1007/978-3-642-25405-5_4](https://doi.org/10.1007/978-3-642-25405-5_4). The attack technique behind the drain: given many syndromes for the same parity-check matrix, decoding any one of them with the Dumer-Stern algorithm costs about the square root of their number less, the half-bit-per-doubling discount the chart applies and the toy-DOOM lab measures.
+- **DOOM for MMT, and modern ISD at record sizes.** Andre Esser, Alexander May and Floyd Zweydinger. McEliece Needs a Break: Solving McEliece-1284 and Quasi-Cyclic-2918 with Modern ISD. Advances in Cryptology (EUROCRYPT), 2022. [doi:10.1007/978-3-031-07082-2_16](https://doi.org/10.1007/978-3-031-07082-2_16). Solves a McEliece instance of length 1284 and a quasi-cyclic instance of length 2918 with modern information-set decoding, and carries the square-root DOOM speed-up over to MMT, the decoder behind the chart's estimates.
+- **Original information-set decoding paper.** Eugene Prange. The Use of Information Sets in Decoding Cyclic Codes. IRE Transactions on Information Theory, 8(5), 1962. [doi:10.1109/tit.1962.1057777](https://doi.org/10.1109/tit.1962.1057777). Decodes by re-encoding from an information set, a set of positions guessed to hold no error, and comparing the result with the received word; Dumer-Stern and MMT, and their DOOM versions modelled here, are refinements of this guess-and-check loop.
+- **MMT information-set decoding.** Alexander May, Alexander Meurer and Enrico Thomae. Decoding Random Linear Codes in Õ(2^0.054n). Advances in Cryptology (ASIACRYPT), 2011. [doi:10.1007/978-3-642-25385-0_6](https://doi.org/10.1007/978-3-642-25385-0_6). The MMT decoder, the attacker's best variant in the source paper's tables: each single-instance cost T₁ the chart starts from (HQC-1 160.04, BIKE-1 148.17, mceliece3488-64 151.22 bits) is the source paper's MMT estimate.
+- **Syndrome Decoding Estimator.** Andre Esser and Emanuele Bellini. Syndrome Decoding Estimator. Public-Key Cryptography (PKC), 2022. [doi:10.1007/978-3-030-97121-2_5](https://doi.org/10.1007/978-3-030-97121-2_5). An open-source framework that estimates the concrete cost of information-set decoding algorithms for the parameters of code-based schemes, a way to compute single-instance costs yourself and set them beside the T₁ values in Parameters & sources.
+- **Multi-target security of FO-based KEMs.** Lewis Glabush, Kathrin Hövelmanns and Douglas Stebila. On the Multi-target Security of Post-Quantum Key Encapsulation Mechanisms. IACR Communications in Cryptology, 3(1), 2026. [doi:10.62056/a63zl83y6](https://doi.org/10.62056/a63zl83y6). A second multi-target path that this lab's ISD/DOOM model leaves out: with many challenge ciphertexts, the deterministic encryption inside the Fujisaki-Okamoto transform makes attacks on HQC-128 and FrodoKEM-640 feasible, and the paper shows that a salted variant reduces multi-target IND-CCA security tightly to multi-target IND-CPA security, the property the DOOM attacks here target.
+- **NIST fourth-round status report.** Gorjan Alagic et al. Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process. NIST IR 8545, 2025. [doi:10.6028/nist.ir.8545](https://doi.org/10.6028/nist.ir.8545). NIST's fourth-round evaluation of BIKE, Classic McEliece and HQC, the three KEMs on the chart, and its decision to standardize HQC as the only fourth-round key-establishment algorithm.
+
+<!-- END GENERATED FURTHER READING -->
+
 ## Related Demos
 
-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece with Goppa codes, one of the KEMs whose multi-instance margin is modeled here.
-- [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — HQC, the Reed-Muller/Reed-Solomon code-based KEM selected by NIST.
-- [crypto-lab-bike-vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) — BIKE, the QC-MDPC KEM that starts closest to the reference line in this model.
-- [crypto-lab-hqc-timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/) — an HQC BCH-decoder timing oracle and the case for constant-time decoding.
-- [crypto-lab-hqc-timing-break](https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/) — a cache-timing soft-ISD attack on HQC, another angle on code-based KEM security.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+- [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
+- [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/)
+- [HQC Timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/)
+- [HQC Timing Break](https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## The model (honest by construction)
 

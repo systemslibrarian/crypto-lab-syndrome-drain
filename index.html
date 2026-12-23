@@ -1051,16 +1051,42 @@
         </section>
       </main>
 
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Source paper: multi-instance degradation of code-based KEMs.</strong> Alexander May and Gabriel Sá Diogo. Multi-Instance Security Degradation of Code-Based KEMs. Security and Cryptography for Networks (SCN), 2026. Preprint: IACR ePrint 2026/517. <a href="https://doi.org/10.1007/978-3-032-36264-3_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-032-36264-3_24</a>. The result this lab draws: reusing one public key for M session keys hands an attacker a decoding-one-out-of-many instance with nM syndromes for BIKE and M for HQC and Classic McEliece, so the Level 1 schemes fall below 143 bits from about M = 2¹¹ (BIKE-1), 2²¹ (mceliece3488-64) and 2³⁴ (HQC-1), the paper crossovers on the chart.</li>
+      <li><strong>Decoding One Out of Many (DOOM).</strong> Nicolas Sendrier. Decoding One Out of Many. Post-Quantum Cryptography (PQCrypto), 2011. <a href="https://doi.org/10.1007/978-3-642-25405-5_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-25405-5_4</a>. The attack technique behind the drain: given many syndromes for the same parity-check matrix, decoding any one of them with the Dumer-Stern algorithm costs about the square root of their number less, the half-bit-per-doubling discount the chart applies and the toy-DOOM lab measures.</li>
+      <li><strong>DOOM for MMT, and modern ISD at record sizes.</strong> Andre Esser, Alexander May and Floyd Zweydinger. McEliece Needs a Break: Solving McEliece-1284 and Quasi-Cyclic-2918 with Modern ISD. Advances in Cryptology (EUROCRYPT), 2022. <a href="https://doi.org/10.1007/978-3-031-07082-2_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-07082-2_16</a>. Solves a McEliece instance of length 1284 and a quasi-cyclic instance of length 2918 with modern information-set decoding, and carries the square-root DOOM speed-up over to MMT, the decoder behind the chart&#39;s estimates.</li>
+      <li><strong>Original information-set decoding paper.</strong> Eugene Prange. The Use of Information Sets in Decoding Cyclic Codes. IRE Transactions on Information Theory, 8(5), 1962. <a href="https://doi.org/10.1109/tit.1962.1057777" target="_blank" rel="noopener noreferrer">doi:10.1109/tit.1962.1057777</a>. Decodes by re-encoding from an information set, a set of positions guessed to hold no error, and comparing the result with the received word; Dumer-Stern and MMT, and their DOOM versions modelled here, are refinements of this guess-and-check loop.</li>
+      <li><strong>MMT information-set decoding.</strong> Alexander May, Alexander Meurer and Enrico Thomae. Decoding Random Linear Codes in Õ(2^0.054n). Advances in Cryptology (ASIACRYPT), 2011. <a href="https://doi.org/10.1007/978-3-642-25385-0_6" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-25385-0_6</a>. The MMT decoder, the attacker&#39;s best variant in the source paper&#39;s tables: each single-instance cost T₁ the chart starts from (HQC-1 160.04, BIKE-1 148.17, mceliece3488-64 151.22 bits) is the source paper&#39;s MMT estimate.</li>
+      <li><strong>Syndrome Decoding Estimator.</strong> Andre Esser and Emanuele Bellini. Syndrome Decoding Estimator. Public-Key Cryptography (PKC), 2022. <a href="https://doi.org/10.1007/978-3-030-97121-2_5" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-97121-2_5</a>. An open-source framework that estimates the concrete cost of information-set decoding algorithms for the parameters of code-based schemes, a way to compute single-instance costs yourself and set them beside the T₁ values in Parameters &amp; sources.</li>
+      <li><strong>Multi-target security of FO-based KEMs.</strong> Lewis Glabush, Kathrin Hövelmanns and Douglas Stebila. On the Multi-target Security of Post-Quantum Key Encapsulation Mechanisms. IACR Communications in Cryptology, 3(1), 2026. <a href="https://doi.org/10.62056/a63zl83y6" target="_blank" rel="noopener noreferrer">doi:10.62056/a63zl83y6</a>. A second multi-target path that this lab&#39;s ISD/DOOM model leaves out: with many challenge ciphertexts, the deterministic encryption inside the Fujisaki-Okamoto transform makes attacks on HQC-128 and FrodoKEM-640 feasible, and the paper shows that a salted variant reduces multi-target IND-CCA security tightly to multi-target IND-CPA security, the property the DOOM attacks here target.</li>
+      <li><strong>NIST fourth-round status report.</strong> Gorjan Alagic et al. Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process. NIST IR 8545, 2025. <a href="https://doi.org/10.6028/nist.ir.8545" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.ir.8545</a>. NIST&#39;s fourth-round evaluation of BIKE, Classic McEliece and HQC, the three KEMs on the chart, and its decision to standardize HQC as the only fourth-round key-establishment algorithm.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">McEliece Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">HQC Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bike-vault/">BIKE Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/">HQC Timing</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/">HQC Timing Break</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
       <!-- ======================= SCRIPTURE FOOTER ======================= -->
       <footer class="site-footer" role="contentinfo">
-        <p class="colophon">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/" target="_blank" rel="noopener noreferrer">mceliece-gate</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/" target="_blank" rel="noopener noreferrer">hqc-vault</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-bike-vault/" target="_blank" rel="noopener noreferrer">bike-vault</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/" target="_blank" rel="noopener noreferrer">hqc-timing</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/" target="_blank" rel="noopener noreferrer">hqc-timing-break</a>
-        </p>
         <blockquote class="scripture">
           <p>
             “For nothing is secret, that shall not be made manifest; neither any

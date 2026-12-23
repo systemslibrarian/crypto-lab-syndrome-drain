@@ -1,0 +1,7 @@
+[
+  { "id": "mceliece-gate", "title": "McEliece Gate" },
+  { "id": "hqc-vault", "title": "HQC Vault" },
+  { "id": "bike-vault", "title": "BIKE Vault" },
+  { "id": "hqc-timing", "title": "HQC Timing" },
+  { "id": "hqc-timing-break", "title": "HQC Timing Break" }
+]
