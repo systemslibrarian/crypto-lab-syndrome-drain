@@ -36,6 +36,7 @@ import {
   TOY_W,
   type DoomSweepResult,
 } from './doom.ts';
+import { mountExhibitStrip } from './exhibit-strip.ts';
 
 /* ------------------------------------------------------------------ helpers */
 const $ = <T extends Element = HTMLElement>(sel: string): T => {
@@ -1031,6 +1032,7 @@ function init(): void {
   renderPrimer();
   renderDoomPanel();
   update();
+  mountExhibitStrip();
 
   slider.addEventListener('input', update);
   $('#show-paper').addEventListener('change', () => renderChart(Number(slider.value)));

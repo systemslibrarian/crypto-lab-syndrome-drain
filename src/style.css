@@ -163,9 +163,12 @@ a:hover {
   padding: clamp(1rem, 3vw, 2rem);
 }
 
+/* The hero sits on the content column with a rule under it, as in the shared
+   lab layout. */
 .site-header {
   position: relative;
-  padding: clamp(1.5rem, 5vw, 3rem) 0 1.5rem;
+  padding: 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .eyebrow {
@@ -248,7 +251,8 @@ h1 {
   border-radius: var(--radius);
   padding: clamp(1.2rem, 4.5vw, 2.1rem);
   margin: 1.75rem 0;
-  scroll-margin-top: 1rem; /* so #ops-h jumps don't tuck the heading at the edge */
+  /* clears the sticky top bar when a link (the exhibit strip, #ops-h) jumps here */
+  scroll-margin-top: 5rem;
   box-shadow: var(--shadow);
 }
 
@@ -711,29 +715,95 @@ tr.is-below td {
   font-weight: 700;
 }
 
-/* ============================ footer ============================ */
-.site-footer {
-  margin-top: 2.5rem;
-  padding: 2rem 0 3rem;
-  border-top: 1px solid var(--border);
-  text-align: center;
+/* ========================= exhibit strip ========================= */
+/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
+   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
+   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge.
+   Here --control-border (#66788c) is 4.17:1 on the page, 3.81:1 on a cell and 3.37:1 on a hovered cell. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-.scripture p {
-  font-style: italic;
-  color: var(--text-muted);
-  max-width: 60ch;
-  margin: 0 auto 0.5rem;
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--bg-elev);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-.scripture cite {
-  color: var(--text-dim);
-  font-style: normal;
-  font-size: 0.9rem;
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.colophon {
-  margin: 1.25rem auto 0;
-  color: var(--text-dim);
-  font-size: 0.85rem;
-  max-width: 56ch;
+
+/* ============== end of page: reading, related demos, footer ============== */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
 }
 
 /* ============================ TL;DR card ============================ */

@@ -177,6 +177,21 @@
         </aside>
       </header>
 
+      <!-- ===================== EXHIBIT STRIP ===================== -->
+      <!-- A jump menu to the six steps (the README's names for them). The numbers
+           are aria-hidden, so each link is named by its title alone.
+           src/exhibit-strip.ts marks the step being read with aria-current. -->
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#visualizer"><span class="exhibit-strip-num" aria-hidden="true">01</span> See it</a></li>
+          <li><a class="exhibit-strip-item" href="#primer"><span class="exhibit-strip-num" aria-hidden="true">02</span> What is a syndrome?</a></li>
+          <li><a class="exhibit-strip-item" href="#doom-why"><span class="exhibit-strip-num" aria-hidden="true">03</span> Why √M?</a></li>
+          <li><a class="exhibit-strip-item" href="#doom-lab"><span class="exhibit-strip-num" aria-hidden="true">04</span> Run it yourself</a></li>
+          <li><a class="exhibit-strip-item" href="#mechanism"><span class="exhibit-strip-num" aria-hidden="true">05</span> Understand it</a></li>
+          <li><a class="exhibit-strip-item" href="#rotation"><span class="exhibit-strip-num" aria-hidden="true">06</span> Act on it</a></li>
+        </ol>
+      </nav>
+
       <main id="main">
         <!-- ===================== TL;DR / WHY ===================== -->
         <section class="card tldr" aria-labelledby="tldr-h">
@@ -714,7 +729,7 @@
         </section>
 
         <!-- ======================= MECHANISM ======================= -->
-        <section class="card" aria-labelledby="mech-h">
+        <section id="mechanism" class="card" aria-labelledby="mech-h">
           <p class="eyebrow card-step"><span class="step-num">5</span> Understand it</p>
           <h2 id="mech-h">Why it drains: the DOOM lever</h2>
           <div class="prose">
@@ -766,7 +781,7 @@
         </section>
 
         <!-- =================== ROTATION CALCULATOR =================== -->
-        <section class="card card-primary" aria-labelledby="ops-h">
+        <section id="rotation" class="card card-primary" aria-labelledby="ops-h">
           <p class="eyebrow card-step"><span class="step-num">6</span> Act on it</p>
           <h2 id="ops-h">Key-rotation policy calculator</h2>
           <p class="lede">
@@ -1086,15 +1101,8 @@
 <!-- END GENERATED RELATED DEMOS -->
 
       <!-- ======================= SCRIPTURE FOOTER ======================= -->
-      <footer class="site-footer" role="contentinfo">
-        <blockquote class="scripture">
-          <p>
-            “For nothing is secret, that shall not be made manifest; neither any
-            thing hid, that shall not be known and come abroad.”
-          </p>
-          <cite>— Luke 8:17 (KJV)</cite>
-        </blockquote>
-        <p class="colophon">
+      <footer class="scripture-footer">
+        <p class="footer-links">
           Built as an educational crypto-lab. Math sourced from
           <a
             href="https://eprint.iacr.org/2026/517"
@@ -1103,6 +1111,7 @@
             >IACR ePrint 2026/517</a
           >. No warranties; verify before relying.
         </p>
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>
 
