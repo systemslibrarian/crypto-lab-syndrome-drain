@@ -5,7 +5,7 @@
     "doi": "10.1007/978-3-032-36264-3_24",
     "catalogId": "CL5729",
     "checkedUtc": "2026-12-23",
-    "note": "The result this lab draws: reusing one public key for M session keys hands an attacker a decoding-one-out-of-many instance with nM syndromes for BIKE and M for HQC and Classic McEliece, so the Level 1 schemes fall below 143 bits from about M = 2¹¹ (BIKE-1), 2²¹ (mceliece3488-64) and 2³⁴ (HQC-1), the paper crossovers on the chart."
+    "note": "The result this lab draws: reusing one public key for D session keys (the paper's M) hands an attacker a decoding-one-out-of-many instance with nD syndromes for BIKE and D for HQC and Classic McEliece, so the Level 1 schemes fall below 143 bits from about D = 2¹¹ (BIKE-1), 2²¹ (mceliece3488-64) and 2³⁴ (HQC-1), the paper crossovers on the chart."
   },
   {
     "label": "Decoding One Out of Many (DOOM)",
