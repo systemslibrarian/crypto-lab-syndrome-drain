@@ -33,7 +33,7 @@ export function mountSyndromeDrainChallenge(panel: HTMLElement): void {
         notes: [
           'The code length is always 96, as in the lab above.',
           'One search can need much more or much less work than another, so only the average is compared.',
-          'Some schemes give one syndrome for each session. A scheme with a ring, such as BIKE, gives many. The small numbers here stand for this difference; the toy code itself has no ring.',
+          'Some schemes give one syndrome for each session. BIKE gives many, because of its ring. The small numbers here stand for this difference; the toy code itself has no ring.',
         ],
         links: [
           { href: 'https://doi.org/10.1007/978-3-642-25405-5_4', label: 'Sendrier: Decoding One Out of Many' },
@@ -56,7 +56,7 @@ export function mountSyndromeDrainChallenge(panel: HTMLElement): void {
         'Write down your six answers before you change the program.',
         'Finish the program and compare your measured success with your prediction.',
         'A public key is used for 16 times as many sessions as planned. Work out how much of the attacker’s work is left and how many bits are lost.',
-        'Two schemes start with the same work for one session. One gives a single syndrome for each session and the other gives 4096. Say how many sessions the first scheme can have before its work is as low as that of the second one after its first session. Then say why, in the chart above, the starting value of BIKE already includes this effect.',
+        'Two schemes need the same work when the attacker has one syndrome. One gives a single syndrome for each session and the other gives 4096. Say how many sessions the first scheme can have before its work is as low as that of the second one after its first session. Then say why, in the chart above, the starting value of BIKE already includes this effect.',
       ],
       handIn: 'Hand in your program, the exported results and your answers to the last two steps.',
     },

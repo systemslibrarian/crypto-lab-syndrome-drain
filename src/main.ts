@@ -404,14 +404,14 @@ function renderSyndromeCards(D: number): void {
   }
 }
 
-/** Render a duration in days as a human cadence ("every ~18 hours"). */
+/** Render a duration in days as a human cadence ("~18 h"). The column heading already says "every". */
 function cadence(days: number): string {
   if (!Number.isFinite(days) || days <= 0) return 'immediately';
-  if (days < 1 / 24) return `every ~${Math.max(1, Math.round(days * 24 * 60))} min`;
-  if (days < 1) return `every ~${Math.round(days * 24)} h`;
-  if (days < 60) return `every ~${days < 10 ? days.toFixed(1) : Math.round(days)} days`;
-  if (days < 730) return `every ~${Math.round(days / 30)} months`;
-  return `every ~${Math.round(days / 365)} years`;
+  if (days < 1 / 24) return `~${Math.max(1, Math.round(days * 24 * 60))} min`;
+  if (days < 1) return `~${Math.round(days * 24)} h`;
+  if (days < 60) return `~${days < 10 ? days.toFixed(1) : Math.round(days)} days`;
+  if (days < 730) return `~${Math.round(days / 30)} months`;
+  return `~${Math.round(days / 365)} years`;
 }
 
 /* ============================== rotation policy calculator */

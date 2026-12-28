@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:35:21.597Z",
+  "recordedAt": "2026-12-28T17:08:57.584Z",
   "testFile": "src/challenge",
   "sourceSha256": "aa2240b73367aaa7dbfd11ea1798cef6b8140da2d11edb9f82f79a7729b81275",
-  "baselineArtifactSha256": "ae3702912255b31a6ed8e388f9adedc1dcc207d0a55944ae9fd5da6d58596898",
-  "restoredArtifactSha256": "ae3702912255b31a6ed8e388f9adedc1dcc207d0a55944ae9fd5da6d58596898",
+  "baselineArtifactSha256": "5d1e187364559dc5f5e54d7b56962f55e58a6621e8dfe99609730fc43ae7b134",
+  "restoredArtifactSha256": "5d1e187364559dc5f5e54d7b56962f55e58a6621e8dfe99609730fc43ae7b134",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "5c598e0631e3b6039bc3f39ecf981b382f6af91b3386a1ecbb13691fbe0842b1",
+      "artifactSha256": "48ec0403a65dc5ccf2efaf57c4aa542251796534e81f31ac1e7c1f3d74600385",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/how-much-work.ts",
-      "artifactSha256": "27d3cd2a362a8214f30cefccf442fa8609325cdbbc4df317f2175d697c3f51e2",
+      "artifactSha256": "17568def822930f1e6531d02e106cd6278279111b8ede31c71f926708886c6a0",
       "failedTest": "is won in fresh games by the square root, and never by dividing by the number of syndromes"
     },
     {
       "name": "the paper rule divides by the number of syndromes",
       "file": "src/challenge/how-much-work.ts",
-      "artifactSha256": "e8931a44cee25f594de325a17f1b2a3b1636e43ebc6ab55a80f615f5c2caf12d",
+      "artifactSha256": "d13cec65b3e5d5747ed44b764ca0d8e616e173c04f0e59060158af28d7fb983e",
       "failedTest": "reproduces every attack that was worked out by hand, with real searches"
     },
     {
       "name": "only the sessions count",
       "file": "src/challenge/how-much-work.ts",
-      "artifactSha256": "c2fde8c51fa0a3a5b7a442f453f2f2745a26ef652d94756b20df2c01025353ef",
+      "artifactSha256": "56819b9568b4ab1904f9ca5df1232ead4439f5d6e9d01bb8c86a79b4e5916e6c",
       "failedTest": "reproduces every attack that was worked out by hand, with real searches"
     },
     {
       "name": "the lookups are counted instead of the computations",
       "file": "src/challenge/how-much-work.ts",
-      "artifactSha256": "9b9dc25ef5dacf7be0d5c221f468f8044116c17953178cbb6c61733e2e273617",
+      "artifactSha256": "affd2663205fb59d36a1962da38643bd1ba3adc750c97cebb9daf7e40401b76a",
       "failedTest": "reproduces every attack that was worked out by hand, with real searches"
     }
   ],
