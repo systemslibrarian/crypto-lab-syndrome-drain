@@ -1329,6 +1329,23 @@ abbr.gloss {
   font-size: 0.9rem;
   font-weight: 700;
 }
+/* On a small phone a row is wider than its box: the label gets its own line and the cells move closer. */
+@media (max-width: 420px) {
+  .pm-row {
+    flex-wrap: wrap;
+    gap: 0.2rem 0.3rem;
+  }
+  .pm-label {
+    width: 100%;
+  }
+  .pm-cells {
+    gap: 0.15rem;
+  }
+  .pm {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}
 /* a cell H covers but is clean (0): faint. Covered AND flipped (contributes to
    the parity): highlighted. Not covered by this row: dimmed out. */
 .pm-off {
