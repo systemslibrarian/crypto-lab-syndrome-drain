@@ -32,7 +32,7 @@ test('the DOOM lab measures the √M law from searches it actually ran', async (
 
   await page.locator('#lab-run').click();
 
-  const verdict = page.locator('[data-verdict]');
+  const verdict = page.locator('[data-verdict]:not(#challenge *)');
   await expect(verdict).toHaveAttribute('data-verdict', 'agree', { timeout: 30_000 });
 
   // The headline slope is real: parse it back out and check the band.
@@ -77,7 +77,7 @@ test('changing controls retires completed and queued measurement evidence', asyn
   await page.locator('#lab-trials').fill('2');
   await page.locator('#lab-trials').dispatchEvent('input');
   await page.locator('#lab-run').click();
-  await expect(page.locator('[data-verdict]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('[data-verdict]:not(#challenge *)')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('#lab-chart svg')).toBeVisible();
 
   // A completed measurement belongs to the controls that produced it. Moving
@@ -108,7 +108,7 @@ test('changing controls retires completed and queued measurement evidence', asyn
 test('starving the budget makes the lab refuse to claim a slope', async ({ page }) => {
   await page.locator('#lab-starve').click();
 
-  const verdict = page.locator('[data-verdict]');
+  const verdict = page.locator('[data-verdict]:not(#challenge *)');
   await expect(verdict).toHaveAttribute('data-verdict', 'incomplete', { timeout: 30_000 });
   await expect(verdict).toContainText('ran out of budget');
   await expect(page.locator('#lab-verdict')).toContainText('not a measurement of the law');

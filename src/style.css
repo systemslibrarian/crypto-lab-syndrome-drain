@@ -113,11 +113,11 @@ code,
   font-size: 0.92em;
 }
 
-a {
+a:where(:not(#challenge *)) {
   color: var(--accent);
   text-underline-offset: 2px;
 }
-a:hover {
+a:hover:where(:not(#challenge *)) {
   text-decoration: underline;
 }
 
@@ -293,7 +293,8 @@ h1 {
   color: var(--warn);
 }
 
-h2 {
+/* The Challenge panel brings its own headings and links, so the page's element rules leave it out. */
+h2:where(:not(#challenge *)) {
   font-size: clamp(1.3rem, 4.5vw, 1.7rem);
   margin: 0 0 0.6rem;
   letter-spacing: -0.01em;
@@ -401,7 +402,7 @@ input[type='range']::-moz-range-thumb {
   font-size: 0.95rem;
 }
 
-input[type='number'] {
+input[type='number']:where(:not(#challenge *)) {
   width: 100%;
   padding: 0.65rem 0.8rem;
   font-size: 1rem;
@@ -410,7 +411,7 @@ input[type='number'] {
   border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
 }
-input[type='number']:focus {
+input[type='number']:focus:where(:not(#challenge *)) {
   border-color: var(--accent);
 }
 
@@ -771,6 +772,46 @@ tr.is-below td {
   .exhibit-strip > ol > li:last-child:nth-child(odd),
   .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.25rem 0 0; border: 1px solid var(--accent); background: var(--bg-elev); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #85beff;
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-elev-2);
+  --student-surface: var(--bg-elev);
+  --student-surface-2: var(--bg-elev-2);
+  --student-surface-3: #263041;
+  --student-border: #6b7d92;
+  --student-border-strong: #8495a9;
+  --student-text: var(--text);
+  --student-text-dim: #bac6d2;
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-muted);
+  --student-neutral-bg: var(--bg-elev-2);
+  --student-ok: #4cc35c;
+  --student-ok-bg: #10291a;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2c2412;
+  --student-alarm: var(--danger-ink);
+  --student-alarm-bg: #331a1f;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
 
 /* ============== end of page: reading, related demos, footer ============== */
 #further-reading,

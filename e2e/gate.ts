@@ -448,7 +448,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   // Starving it is the FAILURE verdict — the lab refuses to fit a slope and
   // says so, with its own palette and failed rows.
   await page.locator('#lab-starve').click();
-  await expect(page.locator('[data-verdict]')).toHaveAttribute('data-verdict', 'incomplete', {
+  await expect(page.locator('[data-verdict]:not(#challenge *)')).toHaveAttribute('data-verdict', 'incomplete', {
     timeout: 120_000,
   });
   await scan(page, `${theme} / sweep starved (no slope claimed)`);

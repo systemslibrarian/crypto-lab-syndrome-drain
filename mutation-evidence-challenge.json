@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:35:21.597Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "aa2240b73367aaa7dbfd11ea1798cef6b8140da2d11edb9f82f79a7729b81275",
+  "baselineArtifactSha256": "ae3702912255b31a6ed8e388f9adedc1dcc207d0a55944ae9fd5da6d58596898",
+  "restoredArtifactSha256": "ae3702912255b31a6ed8e388f9adedc1dcc207d0a55944ae9fd5da6d58596898",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "5c598e0631e3b6039bc3f39ecf981b382f6af91b3386a1ecbb13691fbe0842b1",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/how-much-work.ts",
+      "artifactSha256": "27d3cd2a362a8214f30cefccf442fa8609325cdbbc4df317f2175d697c3f51e2",
+      "failedTest": "is won in fresh games by the square root, and never by dividing by the number of syndromes"
+    },
+    {
+      "name": "the paper rule divides by the number of syndromes",
+      "file": "src/challenge/how-much-work.ts",
+      "artifactSha256": "e8931a44cee25f594de325a17f1b2a3b1636e43ebc6ab55a80f615f5c2caf12d",
+      "failedTest": "reproduces every attack that was worked out by hand, with real searches"
+    },
+    {
+      "name": "only the sessions count",
+      "file": "src/challenge/how-much-work.ts",
+      "artifactSha256": "c2fde8c51fa0a3a5b7a442f453f2f2745a26ef652d94756b20df2c01025353ef",
+      "failedTest": "reproduces every attack that was worked out by hand, with real searches"
+    },
+    {
+      "name": "the lookups are counted instead of the computations",
+      "file": "src/challenge/how-much-work.ts",
+      "artifactSha256": "9b9dc25ef5dacf7be0d5c221f468f8044116c17953178cbb6c61733e2e273617",
+      "failedTest": "reproduces every attack that was worked out by hand, with real searches"
+    }
+  ],
+  "allKilled": true
+}

@@ -37,6 +37,7 @@ import {
   type DoomSweepResult,
 } from './doom.ts';
 import { mountExhibitStrip } from './exhibit-strip.ts';
+import { mountSyndromeDrainChallenge } from './student-challenge.ts';
 
 /* ------------------------------------------------------------------ helpers */
 const $ = <T extends Element = HTMLElement>(sel: string): T => {
@@ -1032,6 +1033,7 @@ function init(): void {
   renderPrimer();
   renderDoomPanel();
   update();
+  mountSyndromeDrainChallenge($('#challenge'));
   mountExhibitStrip();
 
   slider.addEventListener('input', update);

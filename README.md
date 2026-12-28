@@ -35,6 +35,29 @@ backend.
 
 **Deployment guidance (October 1, 2026):** [BSI](https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/Classic-McEliece_261001.html) advises against using Classic McEliece in new developments or when planning new cryptographic applications. BSI states that its recommended parameter sets are not currently subject to a practical attack. This is deployment guidance following structural cryptanalysis, not an ISO withdrawal or a change to NIST’s 2025 decision. Earlier TR-02102-1 recommendations were limited to hybrid use.
 
+## Challenge: How Much Work Is Left?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| the measured work of one reference attack, and six attacks, each with its syndrome length, the sessions under one public key and the syndromes per session | a list of six numbers: the average number of syndrome computations for each attack |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then runs 120 real toy-DOOM searches for each attack, with this page's own search, and takes the average. A prediction may be 1.3 times too high or too low.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | Four times the syndromes, or two bits less, halve the work. |
+| The starter, which answers `0` for everything | none | Every attack needs some work. |
+| A program that divides by the number of syndromes | none | In every game the square root is far away from that. |
+| The best guess without the facts | fewer than 1 in 500 | One constant fits a single attack in about a third of the cases, and it has to fit six. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The average of 120 searches is steady: a right formula loses to bad luck in fewer than 1 of 800,000 games.
+
+The rules of the game are in `src/challenge/how-much-work.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `syndrome-drain-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## When to Use It
 
 - Use it to understand **multi-instance ISD/DOOM degradation** — how reusing one code-based KEM public key across many sessions lowers that attack model's work factor.
@@ -129,17 +152,25 @@ real ISD slope ≈0.39 is shallower than the ½ the law assumes). The demo shows
 ## Develop
 
 ```bash
-npm test         # vitest — guards the model against regression
+npm test         # the Python kit's tests, then vitest — guards the model against regression
 npm run build    # tsc --noEmit && vite build  →  dist/
 npm run preview  # serve the production build
 ```
 
-No runtime dependencies; TypeScript + Vite only. The pure computation core
+The exhibits have no runtime dependencies; TypeScript + Vite only. The Challenge
+uses the shared panel of `crypto-lab-hidden-bit` and its copy of Pyodide. The pure computation core
 ([`src/model.ts`](src/model.ts)) has no DOM access and is deterministic — same
 input, same output, no `Math.random`, no `Date`, no network. Its invariants
 (D=1 ⇒ T₁, crossover ordering, the model‑vs‑paper agreement flags, no `n·D`
 double‑counting, D<1 throws) are pinned by [`src/model.test.ts`](src/model.test.ts)
 and run in CI ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Deploy
 
